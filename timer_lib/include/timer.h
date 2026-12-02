@@ -28,8 +28,17 @@ typedef enum Postfix
 int timer_start(Timer *p_timer);
 // Stops the `timer`. Returns `-1` if failed.
 int timer_stop(Timer *p_timer);
-// Returns: Elapsed time from `timer` (start to stop) with chosen `postfix` or a negative value if an error occurs.
+/*
+Returns: Elapsed time from `timer` (start to stop) with chosen `postfix` or a negative value if an error occurs.
+`Seconds` will be truncated to a whole number.
+*/
 double timer_get_elapsed_time(const Timer *p_timer, const Postfix pf);
+/*
+Returns: Elapsed time from `timer` (start to stop) seconds (as a fraction). Returns a negative value upon error.
+Note: Recommended use in realtime-critical applications like games (deltaTime / frame) as this function skips an
+internal function call used in `timer_get_elapsed_time()` to handle `postfix`.
+*/
+double timer_get_elapsed_sec_raw(const Timer *p_timer);
 /*
 Returns: Elapsed time from `timer` (start to stop) in milliseconds. Returns a negative value upon error.
 Note: Recommended use in realtime-critical applications like games (deltaTime / frame) as this function skips an

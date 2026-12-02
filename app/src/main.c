@@ -1,5 +1,6 @@
 #include "timer.h"
 #include <math.h>
+#include <stdio.h>
 
 int main() {
     Timer timer;
@@ -12,6 +13,9 @@ int main() {
     }
 
     (void)timer_stop(&timer);
+
+    double raw_sec = timer_get_elapsed_sec_raw(&timer); // provides fractions to seconds
+    printf("Raw seconds: %fsec\n", raw_sec);
 
     (void)timer_print(&timer, SEC);
     (void)timer_print(&timer, MS);
