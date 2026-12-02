@@ -14,7 +14,7 @@ int main() {
 
     (void)timer_stop(&timer);
 
-    double raw_sec = timer_get_elapsed_sec_raw(&timer); // provides fractions to seconds
+    double raw_sec = timer_get_elapsed_sec_raw(&timer); // provides seconds as a fraction
     printf("Raw seconds: %fsec\n", raw_sec);
 
     (void)timer_print(&timer, SEC);
