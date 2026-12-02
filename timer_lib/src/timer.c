@@ -3,11 +3,13 @@
 #include <time.h>
 #include <errno.h>
 #include <stdint.h>
+#include <math.h>
 
 // Macros
 #define SEC_TO_MILLISEC_MULTIPLIER 1000.0L
-#define NANOSEC_TO_MILLISEC_DIVISOR 1000000.0L
 #define SEC_TO_NANOSEC_MULTIPLIER 1000000000.0L
+#define NANOSEC_TO_MILLISEC_DIVISOR 1000000.0L
+#define NANOSEC_TO_SEC_DIVISOR 1000000000.0L
 
 // Helper-Function
 
@@ -18,8 +20,10 @@ static double get_postfix_delta_time(const Timer *p_timer, const Postfix pf)
     switch(pf) {
         case SEC:
         delta_time = (
-            ((double)(p_timer->end_sec - p_timer->start_sec))
+            ((double)(p_timer->end_sec - p_timer->start_sec)) +
+            (((double)(p_timer->end_nano_sec - p_timer->start_nano_sec)) / NANOSEC_TO_SEC_DIVISOR)
         );
+        delta_time = floor(delta_time);
         break;
 
         case MS:
@@ -94,6 +98,22 @@ double timer_get_elapsed_time(const Timer *p_timer, const Postfix pf)
     }
 
     double delta_time = get_postfix_delta_time(p_timer, pf);
+
+    return delta_time;
+}
+
+double timer_get_elapsed_sec_raw(const Timer *p_timer)
+{
+    if(p_timer == NULL) {
+        errno = EINVAL;
+        perror("Input was NULL");
+        return -1.0;
+    }
+
+    double delta_time = (
+        (((double)(p_timer->end_sec - p_timer->start_sec))) +
+        (((double)(p_timer->end_nano_sec - p_timer->start_nano_sec)) / NANOSEC_TO_SEC_DIVISOR)
+    );
 
     return delta_time;
 }
