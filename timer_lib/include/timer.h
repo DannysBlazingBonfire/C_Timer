@@ -34,7 +34,7 @@ Returns: Elapsed time from `timer` (start to stop) with chosen `postfix` or a ne
 */
 double timer_get_elapsed_time(const Timer *p_timer, const Postfix pf);
 /*
-Returns: Elapsed time from `timer` (start to stop) seconds (as a fraction). Returns a negative value upon error.
+Returns: Elapsed time from `timer` (start to stop) in seconds (as a fraction). Returns a negative value upon error.
 Note: Recommended use in realtime-critical applications like games (deltaTime / frame) as this function skips an
 internal function call used in `timer_get_elapsed_time()` to handle `postfix`.
 */
