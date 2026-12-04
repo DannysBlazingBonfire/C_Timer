@@ -58,7 +58,6 @@ int timer_start(Timer *p_timer)
 
     struct timespec ts;
     if(clock_gettime(CLOCK_MONOTONIC, &ts) == -1) {
-        perror("Timer Failed");
         return -1;
     }
 
@@ -77,7 +76,6 @@ int timer_stop(Timer *p_timer)
 
     struct timespec ts;
     if(clock_gettime(CLOCK_MONOTONIC, &ts) == -1) {
-        perror("Timer Failed");
         return -1;
     }
 
@@ -148,11 +146,12 @@ int timer_print(const Timer *p_timer, const Postfix pf)
 
     delta_time = get_postfix_delta_time(p_timer, pf);
 
+    int8_t fprint_error_flag = 0;
+    
     if(fprintf(stdout, "Elapsed time: %.0f%s\n", delta_time, postfix[postfix_pick]) < 0) {
-        perror("Print error");
+        fprint_error_flag = -1;
     }
-    if(fflush(stdout) != 0) {
-        perror("Flush error");
+    if(fflush(stdout) != 0 || fprint_error_flag == -1) {
         return -1;
     }
 }
