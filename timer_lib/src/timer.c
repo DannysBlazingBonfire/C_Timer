@@ -53,7 +53,6 @@ int timer_start(Timer *p_timer)
 {
     if(p_timer == NULL) {
         errno = EINVAL;
-        perror("Input was NULL");
         return -1;
     }
 
@@ -73,7 +72,6 @@ int timer_stop(Timer *p_timer)
 {
     if(p_timer == NULL) {
         errno = EINVAL;
-        perror("Input was NULL");
         return -1;
     }
 
@@ -93,7 +91,6 @@ double timer_get_elapsed_time(const Timer *p_timer, const Postfix pf)
 {
     if(p_timer == NULL) {
         errno = EINVAL;
-        perror("Input was NULL");
         return -1.0;
     }
 
@@ -106,7 +103,6 @@ double timer_get_elapsed_sec_raw(const Timer *p_timer)
 {
     if(p_timer == NULL) {
         errno = EINVAL;
-        perror("Input was NULL");
         return -1.0;
     }
 
@@ -122,7 +118,6 @@ double timer_get_elapsed_ms_raw(const Timer *p_timer)
 {
     if(p_timer == NULL) {
         errno = EINVAL;
-        perror("Input was NULL");
         return -1.0;
     }
 
@@ -138,7 +133,6 @@ int timer_print(const Timer *p_timer, const Postfix pf)
 {
     if(p_timer == NULL) {
         errno = EINVAL;
-        perror("Input was NULL");
         return -1;
     }
 
