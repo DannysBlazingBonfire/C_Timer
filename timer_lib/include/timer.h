@@ -39,12 +39,6 @@ Note: Recommended use in realtime-critical applications like games (deltaTime / 
 internal function call used in `timer_get_elapsed_time()` to handle `postfix`.
 */
 double timer_get_elapsed_sec_raw(const Timer *p_timer);
-/*
-Returns: Elapsed time from `timer` (start to stop) in milliseconds. Returns a negative value upon error.
-Note: Recommended use in realtime-critical applications like games (deltaTime / frame) as this function skips an
-internal function call used in `timer_get_elapsed_time()` to handle `postfix`.
-*/
-double timer_get_elapsed_ms_raw(const Timer *p_timer);
 // Prints elapsed time from `timer` start to stop with chosen postfix. Returns `-1` if failed.
 int timer_print(const Timer *p_timer, const Postfix pf);
 
