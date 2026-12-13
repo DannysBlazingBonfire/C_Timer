@@ -112,21 +112,6 @@ double timer_get_elapsed_sec_raw(const Timer *p_timer)
     return delta_time;
 }
 
-double timer_get_elapsed_ms_raw(const Timer *p_timer)
-{
-    if(p_timer == NULL) {
-        errno = EINVAL;
-        return -1.0;
-    }
-
-    double delta_time = (
-        (((double)(p_timer->end_sec - p_timer->start_sec)) * SEC_TO_MILLISEC_MULTIPLIER) +
-        (((double)(p_timer->end_nano_sec - p_timer->start_nano_sec)) / NANOSEC_TO_MILLISEC_DIVISOR)
-    );
-
-    return delta_time;
-}
-
 int timer_print(const Timer *p_timer, const Postfix pf)
 {
     if(p_timer == NULL) {
