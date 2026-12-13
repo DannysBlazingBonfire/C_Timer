@@ -19,8 +19,8 @@ typedef struct Timer
 
 typedef enum Postfix
 {
-    MS = 1U,
-    SEC,
+    SEC = 1U,
+    MS,
     NANO,
 } Postfix;
 
